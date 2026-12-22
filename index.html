@@ -1185,6 +1185,8 @@ function startMusic() {
   master = actx.createGain();
   master.gain.value = 0.5;
   master.connect(actx.destination);
+  // iPhone 等设备会让新建的音频环境处于暂停状态，需要在点击时恢复
+  if (actx.state === 'suspended') actx.resume();
   schedule();
 }
 $('help').onclick = () => { const g = $('guide'); g.style.display = g.style.display === 'block' ? 'none' : 'block'; };
